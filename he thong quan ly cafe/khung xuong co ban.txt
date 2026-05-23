@@ -1,0 +1,125 @@
+Hệ thống quản lý quán cà phê:
+1)Phần mềm quản lý nhân viên:
+-Đăng kí/Đăng nhập
+-Giao diện tổng quan hiển thị doanh thu
+-Chức năng:Nhân viên:
++hiện thị danh sách nhân viên
++duyệt nhân viên mới 
++sửa nhân viên 
++xóa nhân viên
++tìm kiếm nhân viên
+-Chức năng:Lịch làm việc
++hiển thị lịch làm việc dựa theo JDateChooser
++thêm lịch làm việc mới
++duyệt đăng kí lịch của nhân viên
++sửa lịch làm việc của nhân viên
++xóa lịch làm việc của nhân viên
++duyệt yêu cầu xin nghỉ/đi làm muộn của nhân viên
+-Chức năng:Giao việc
++hiển thị danh sách giao việc theo ngày
++giao việc mới
++sửa giao việc cho nhân viên
++xóa giao việc cho nhân viên
+-Chức năng:Tính lương:
++hiển thị lương theo nhân viên 
++chốt lương của nhân viên đó
++chốt lương của toàn quán
+-Chức năng:Tạo mã
++tọa ra mã 6 số để hủy đơn order ở app order hoặc là chiết khấu %
+-Chức năng:Đánh giá 
++hiển thị ra danh sách các nhân viên đang làm việc
++đánh giá tiêu chí nhân viên dựa trên các tiêu chí theo từng role
++từ đó tính thêm hệ số lương của nhân viên
+-Chức năng:Hồ sơ
++chỉnh sửa các thông tin cá nhân của quản lý
++thay đổi mật khẩu
++đăng xuất
+2)Phần mềm nhân viên:
+-Các chức năng chính:
++Đăng kí tài khoản
++Đăng nhập
++Chấm công theo ca làm việc.
++Xem ca làm việc của bản thân
++Xem ca làm việc của cả tuần (có cả nhân viên khác)
++Đăng kí ca làm việc theo tuần
++Đổi ca cho nhân viên khác (sẽ phải để nhân viên khác đồng ý)
++Xin đi muộn,nghỉ 1 ca làm việc (cần phải có quản lý duyệt)
++Xem công việc đã được giao theo ca làm
++Xem lương theo tháng
++Tạo request báo cáo sai sót về lương
++Hồ sơ cá nhân của nhân viên
+3)Phần mềm order đồ/xử lý đồ:
+-Đối với tất cả nhân viên:
++có thể vào tab nhà hàng để kiểm tra
++trang chủ (dashboard hiển thị doanh thu theo ngày hôm đó)
++nhân viên (xem các nhân viên có lịch làm việc tại hôm đó từ đó liệt kê ra được nhân viên nào đã xử lý bao nhiêu đơn)
++thiết bị (kết nối trực tiếp với thiết bị via qr,kết nối nhanh để từ đó có thể order nhanh)
+-Đối với nhân viên có chức vụ Phục vụ:
++có thể order đồ theo bàn
++chọn món theo category
++gửi order cho bếp
++tách đơn và hủy đơn (hủy đơn sẽ cần mã của quản lý)
++thanh toán với hóa đơn theo bàn
++hiển thị màn hình thanh toán (có liên kết với tk ngân hàng hoặc vnpay)
+-Đối với nhân viên có chức vụ Pha chế
++giao diện của "bếp"
++hiển thị các order đã gửi bếp 
++hoàn thành các order được gửi
++kiểm soát nguyên vật liệu có trong ngày rồi từ đó khóa món đã hết nguyên vật liệu
++thông minh:có thể thêm công thức của món từ đó có thể khi tự hết nguyên liệu có thể từ đó khóa món sau đó gửi request lên phần mềm quản lý kho
+4)Phần mềm quản lý kho:
+I. MODULE: QUẢN TRỊ DANH MỤC CƠ SỞ (Master Data Management)
+Đây là phần khởi tạo dữ liệu nền tảng cho toàn bộ hệ thống kho.
+-Quản lý Hàng hóa / Nguyên vật liệu (Items / Ingredients):
++Thêm/Sửa/Xóa nguyên vật liệu (VD: Cà phê hạt, Đường, Sữa, Cốc giấy...).
++Phân loại nhóm vật tư (Danh mục: Đồ khô, Thực phẩm tươi sống, Bao bì...).
+-Quản lý đơn vị tính (Unit of Measurement): Đơn vị nhập (Thùng, Bao) và Đơn vị sử dụng (Gram, ml). Quy đổi tỷ lệ (VD: 1 Thùng = 24 Chai = 12000 ml).
+-Quản lý Nhà cung cấp (Suppliers/Vendors):
++Lưu thông tin nhà cung cấp (Tên, Địa chỉ, Số điện thoại, Email, Số tài khoản).
++Theo dõi công nợ nhà cung cấp.
+-Quản lý Định mức (Định lượng) - Recipes (Rất quan trọng cho F&B):
++Thiết lập công thức chế biến (Recipe) cho các món bán ra (VD: 1 Ly Cafe Sữa = 20g Cafe + 30ml Sữa đặc + 1 Cốc nhựa).
++Liên kết với Module Order (Phần 3): Khi bán 1 món, hệ thống dựa vào định mức này để tự động trừ kho.
+II. MODULE: NGHIỆP VỤ NHẬP - XUẤT - CHUYỂN KHO (Inventory Transactions)
+Nơi thực hiện các giao dịch thực tế làm thay đổi số lượng tồn kho.
+-Nhập kho (Inbound):
++Tạo Phiếu Nhập Mua (Purchase Order - PO): Nhập hàng từ Nhà cung cấp.
++Chi tiết phiếu nhập: Chọn NCC, Chọn vật tư, Số lượng, Đơn giá, Thuế VAT, Chiết khấu.
++Tạo Yêu cầu thanh toán (chuyển sang Module Tài chính/Công nợ).
+-Xuất kho (Outbound):
++Xuất Hủy (Spoilage/Waste): Xuất kho do nguyên liệu hỏng, hết hạn, rơi vỡ. Ghi rõ lý do hủy.
++Xuất Trả Nhà Cung Cấp (Return to Vendor): Trả lại hàng lỗi, không đúng yêu cầu.
++Xuất Khác: Xuất dùng nội bộ, xuất cho sự kiện...
++Chuyển kho / Yêu cầu cấp hàng (Inter-branch Transfer): (Dùng cho dạng chuỗi)
++Tạo Phiếu yêu cầu xuất hàng (Từ Cửa hàng lên Kho tổng).
++Phiếu Chuyển kho (Chuyển vật tư từ Kho A sang Kho B).
+III. MODULE: KIỂM KÊ VÀ XỬ LÝ CHÊNH LỆCH (Stocktake & Adjustments)
+Quá trình đối chiếu giữa tồn kho trên hệ thống và tồn kho thực tế ở quán.
+-Kiểm kê kho định kỳ (Cuối ngày / Cuối tuần / Cuối tháng):
++Tạo Phiếu Kiểm Kê (Stocktake sheet).
++Hệ thống chốt số tồn kho lý thuyết (Số liệu hệ thống).
++Nhân viên nhập số lượng kiểm kê thực tế đếm được.
+-Xử lý chênh lệch (Cân bằng kho):
++Hệ thống tự động tính toán Chênh lệch: (Tồn thực tế - Tồn hệ thống).
++Tạo phiếu Xuất bù (Nếu thực tế < hệ thống) hoặc Nhập bù (Nếu thực tế > hệ thống) để cân bằng lại số liệu. Yêu cầu ghi chú/giải trình sự chênh lệch.
+IV. MODULE: CẢNH BÁO VÀ TỰ ĐỘNG HÓA (Alerts & Automation)
+Phần "Thông minh" của hệ thống, giúp quản lý chủ động hơn.
+-Cảnh báo tồn kho (Stock Alerts):
++Cảnh báo Tồn kho tối thiểu (Low Stock Warning): Khi NVL giảm xuống dưới mức an toàn (VD: Cốc giấy còn < 100 cái). Cảnh báo đỏ.
++Cảnh báo Tồn kho tối đa (Overstock Warning): Tránh nhập quá nhiều gây đọng vốn hoặc hết hạn.
++Cảnh báo Hạn sử dụng (Expiry Date Warning):
++Nhắc nhở các nguyên liệu sắp hết hạn (Đặc biệt quan trọng với thực phẩm tươi, sữa...).
+-Tự động hóa (Liên kết với phân hệ Pha chế):
++Nhận request từ phần mềm Pha chế: Tự động lên "Danh sách gợi ý nhập hàng" dựa trên các món đã bị khóa do hết NVL hoặc dựa trên mức tồn kho tối thiểu.
+V. MODULE: BÁO CÁO THỐNG KÊ (Reporting & Analytics)
+Cung cấp cái nhìn tổng quan về tình hình vật tư, giá vốn.
+-Báo cáo Tồn kho (Stock Balance):
++Báo cáo tồn kho hiện tại (Số lượng, Giá trị tồn kho ước tính).
++Sổ chi tiết vật tư (Thẻ kho - Thể hiện dòng chảy: Nhập -> Bán -> Hủy của 1 vật tư cụ thể).
+-Báo cáo Nhập Xuất Tồn (Inventory Report):
++Tổng hợp: Tồn đầu kỳ + Nhập trong kỳ - Xuất trong kỳ = Tồn cuối kỳ.
+-Báo cáo Tiêu hao (Consumption/Waste Report):
++Thống kê lượng nguyên liệu đã dùng cho việc bán hàng.
++Thống kê lượng nguyên liệu bị hủy (Hao phí) để đánh giá năng lực bảo quản/chế biến.
+-Báo cáo Biến động giá (Price Tracking):
++Theo dõi lịch sử giá nhập của các Nhà cung cấp theo thời gian để tối ưu hóa chi phí mua hàng.

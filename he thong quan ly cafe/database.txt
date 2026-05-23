@@ -1,0 +1,6 @@
+Thiết kế database hệ thống quản lý quán cà phê:
+App quản lý:
+users(id,username,password,fullname,phone,cccd,avatar,email) :dùng để đăng nhập và lưu tên của quản lý.
+nhan_vien(id,hoten,ngaysinh,luong,chucvu,sdt,trangthai,email): dùng để quản lý nhân viên
+lich_lam_viec(id,nhanvienid,ngaylam,calam,trangthai,giora,giovao,nguontao,sogio): dùng để quản lý,phân ca lịch làm việc
+giao_viec(
